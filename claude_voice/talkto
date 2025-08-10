@@ -1,0 +1,38 @@
+#!/bin/bash
+# Launch script for Claude Voice Assistant
+# Usage: ./talkto [claude|gemini|cursor]
+
+CLI_TOOL=${1:-claude}
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+echo "🎤 Starting voice mode for $CLI_TOOL..."
+
+# Set the command based on the tool
+case $CLI_TOOL in
+    claude)
+        export CLAUDE_COMMAND="claude"
+        ;;
+    gemini)
+        export CLAUDE_COMMAND="gemini-cli"
+        echo "⚠️  Gemini support coming soon"
+        exit 1
+        ;;
+    cursor)
+        export CLAUDE_COMMAND="cursor-cli"
+        echo "⚠️  Cursor support coming soon"
+        exit 1
+        ;;
+    *)
+        echo "Unknown tool: $CLI_TOOL"
+        echo "Usage: $0 [claude|gemini|cursor]"
+        exit 1
+        ;;
+esac
+
+# Activate virtual environment if it exists
+if [ -d "$SCRIPT_DIR/venv" ]; then
+    source "$SCRIPT_DIR/venv/bin/activate"
+fi
+
+# Run the voice assistant
+python "$SCRIPT_DIR/main.py" "$@"

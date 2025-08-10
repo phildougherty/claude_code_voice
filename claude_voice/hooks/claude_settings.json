@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "Stop": {
+      "command": "python /home/phil/dev/claude_helper/claude_voice/hooks/voice_hook.py",
+      "timeout": 5000,
+      "description": "Send Claude's final response to TTS"
+    },
+    "PostToolUse": {
+      "command": "python /home/phil/dev/claude_helper/claude_voice/hooks/voice_hook.py",
+      "timeout": 2000,
+      "description": "Optionally narrate tool usage"
+    },
+    "Notification": {
+      "command": "python /home/phil/dev/claude_helper/claude_voice/hooks/voice_hook.py",
+      "timeout": 2000,
+      "description": "Voice announcements for notifications"
+    }
+  }
+}
